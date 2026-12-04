@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>Measure Photo — A little perspective goes a long way</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/><path d="m8 15 7-7 2 2-7 7H8v-2Z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3 3 3-3 5 5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m4 14 10-10 6 6-10 10-6-6Z"/><path d="m12 6 2 2m-5 1 2 2m-5 1 2 2m5-2 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Measure Photo home">
+      <span class="brand-icon"><svg><use href="#i-scan"/></svg></span>
+      <span>measure<span class="brand-light">photo</span><span class="brand-dot">.</span></span>
+    </a>
+    <div class="topbar-right"><span class="privacy"><svg><use href="#i-lock"/></svg> Your photos stay yours</span><span class="header-divider"></span><span class="header-label">A SIMPLE MEASURING TOOL</span></div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> MEASURE WITH CONFIDENCE</div>
+        <h1>A little perspective<br>goes a <em>long way.</em></h1>
+        <p>Turn your photos into measurements in just a few clicks.<br class="desktop-break"> All you need is one known dimension to get started.</p>
+      </div>
+      <div class="intro-note"><span class="note-icon">✳</span><span>NO TAPE MEASURE?<br><strong>No problem.</strong></span></div>
+    </section>
+
+    <div class="app-layout">
+      <section class="workspace card" aria-label="Photo workspace">
+        <div class="workspace-header">
+          <div class="workspace-title"><span class="section-icon"><svg><use href="#i-image"/></svg></span><div><h2>Your workspace</h2><p id="image-name">Sample workspace</p></div></div>
+          <div class="workspace-actions"><button class="button button-light" id="reset-button" type="button" title="Reset points"><svg><use href="#i-reset"/></svg><span>Reset</span></button><button class="button button-dark" id="upload-button" type="button"><svg><use href="#i-upload"/></svg> Upload photo</button><input id="file-input" type="file" accept="image/*" hidden></div>
+        </div>
+        <div class="canvas-wrap">
+          <div class="canvas-topline"><span><span class="live-dot"></span> <span id="image-label">DEMO IMAGE</span></span><div class="view-controls" aria-label="Image view controls"><button id="pan-toggle" type="button" aria-label="Pan image" aria-pressed="false" title="Drag to pan">Pan</button><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><span id="zoom-level" aria-live="polite">100%</span><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="fit-view" type="button" aria-label="Reset zoom and pan" title="Reset zoom and pan">Fit</button></div><span id="image-size"></span></div>
+          <div class="image-stage" id="image-stage" tabindex="0" role="application" aria-label="Photo measurement area. Select a step, then click two points. You can also use arrow keys to move the crosshair and Enter to place a point.">
+            <div class="image-content" id="image-content">
+              <img id="photo" src="demo.svg" alt="Sample overhead illustration of a notebook, card, and pencil">
+              <svg id="overlay" class="overlay" aria-label="Measurement points"></svg>
+            </div>
+            <div class="stage-hint" id="stage-hint"><span class="hint-cross">✳</span><span id="hint-text">Select a step to place your points</span></div>
+          </div>
+          <div class="canvas-bottomline"><span><svg><use href="#i-target"/></svg> <span id="canvas-instruction">Your demo measurement is ready</span></span><button id="demo-button" type="button">Load demo <span>↗</span></button></div>
+        </div>
+        <div class="workspace-footer"><span><span class="legend-dot reference-dot"></span> Reference</span><span><span class="legend-dot measure-dot"></span> Measurement</span><span class="footer-spacer"></span><span class="footer-tip">Click precisely on the endpoints</span></div>
+      </section>
+
+      <aside class="guide card" aria-label="Measurement setup">
+        <div class="guide-heading"><div><div class="mini-label">LET'S GET MEASURING</div><h2>Make it measurable<span>.</span></h2><p>Follow the steps below to get your result.</p></div><div class="sparkle">✳</div></div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <div class="step-title"><h3>Set your reference</h3><span class="status" id="reference-status">2 POINTS SET</span></div>
+              <p>Choose an object in your photo with a known length.</p>
+              <button class="action-button" id="reference-button" type="button"><svg><use href="#i-target"/></svg><span>Set reference points</span><svg class="action-arrow"><use href="#i-arrow"/></svg></button>
+              <label class="input-label" for="known-value">Known length <span>OF YOUR REFERENCE</span></label>
+              <div class="input-group"><input id="known-value" type="number" min="0" step="any" inputmode="decimal" value="8.56" aria-describedby="dimension-help"><select id="unit" aria-label="Unit of measurement"><option value="cm">cm</option><option value="mm">mm</option><option value="m">m</option><option value="in">in</option><option value="ft">ft</option></select></div>
+              <p class="input-help" id="dimension-help">Enter a positive length in your preferred unit.</p>
+            </div>
+          </div>
+          <div class="step step-second">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <div class="step-title"><h3>Measure your object</h3><span class="status" id="measure-status">2 POINTS SET</span></div>
+              <p>Click the two endpoints of the length you want to find.</p>
+              <button class="action-button" id="measure-button" type="button"><svg><use href="#i-ruler"/></svg><span>Set measurement points</span><svg class="action-arrow"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <div class="result-top"><span>YOUR MEASUREMENT</span><span class="result-icon"><svg><use href="#i-arrow"/></svg></span></div>
+          <div class="result-value"><strong id="result-value">—</strong><span id="result-unit">cm</span></div>
+          <p id="result-message">Based on your reference length</p>
+        </div>
+        <div class="accuracy-note"><svg><use href="#i-info"/></svg><p><strong>A quick tip for accuracy</strong><br>Keep your reference and object on the same flat plane, and shoot from straight above.</p></div>
+      </aside>
+    </div>
+    <footer><span>MADE FOR THE CURIOUS & THE HANDY <span class="footer-star">✳</span></span><span>Measure Photo &nbsp;·&nbsp; Simple tools for everyday things</span></footer>
+  </main>
+</body>
+</html>

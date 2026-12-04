@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1"><stop stop-color="#deddd0"/><stop offset="1" stop-color="#c5cabb"/></linearGradient>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#faf8ef"/><stop offset="1" stop-color="#ede9d9"/></linearGradient>
+    <linearGradient id="card" x2="1" y2="1"><stop stop-color="#f8f3e7"/><stop offset="1" stop-color="#e7dfce"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+    <pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 22h100M0 73h100" stroke="#fff" opacity=".1"/><circle cx="15" cy="49" r="1" fill="#777" opacity=".08"/><circle cx="74" cy="15" r="1" fill="#777" opacity=".08"/></pattern>
+  </defs>
+  <path fill="url(#desk)" d="M0 0h1200v800H0z"/><path fill="url(#grain)" d="M0 0h1200v800H0z"/>
+  <path d="M0 615c236-47 421-32 570 15s400 58 630-2v172H0z" fill="#bbc2b3" opacity=".3"/>
+  <ellipse cx="842" cy="474" rx="290" ry="273" fill="#506356" opacity=".16" filter="url(#shadow)"/>
+  <rect x="654" y="164" width="430" height="516" rx="7" fill="#a5ad9b"/>
+  <rect x="641" y="153" width="430" height="516" rx="7" fill="url(#paper)"/>
+  <path d="M675 153v516" stroke="#ddd9c9" stroke-width="2"/><path d="M657 153v516" stroke="#d3cfbf" stroke-width="3"/>
+  <g stroke="#d9ddcf" stroke-width="2" opacity=".8"><path d="M715 293h292M715 336h292M715 379h292M715 422h292M715 465h292M715 508h292M715 551h292"/></g>
+  <text x="715" y="250" fill="#8a9b88" font-family="Georgia,serif" font-size="28" font-style="italic">little things,</text><text x="715" y="280" fill="#8a9b88" font-family="Georgia,serif" font-size="28" font-style="italic">big ideas.</text>
+  <ellipse cx="300" cy="478" rx="170" ry="110" fill="#506356" opacity=".16" filter="url(#shadow)"/>
+  <rect x="166" y="375" width="260" height="166" rx="12" fill="url(#card)"/>
+  <rect x="186" y="394" width="39" height="28" rx="5" fill="#d9bf87"/><path d="M186 407h39m-20-13v28" fill="none" stroke="#bfa773" stroke-width="1"/>
+  <text x="187" y="494" fill="#97a08d" font-family="Arial,sans-serif" letter-spacing="3" font-size="12">THE EVERYDAY CARD</text><text x="187" y="516" fill="#b0b4a4" font-family="Arial,sans-serif" letter-spacing="2" font-size="9">A LITTLE REFERENCE</text>
+  <g transform="rotate(-20 520 420)"><rect x="510" y="211" width="17" height="377" rx="5" fill="#788d72"/><rect x="510" y="211" width="7" height="377" rx="4" fill="#91a88b"/><path d="M510 588h17l-8.5 31z" fill="#d8c6a4"/><path d="m515 608 3.5 11 3.5-11" fill="#596b5a"/><path d="M510 234h17" stroke="#d2c3a7" stroke-width="6"/></g>
+  <g fill="#6e8d70" opacity=".9"><path d="M0 0h255c-27 21-62 38-105 41C91 45 45 31 0 21z"/><path d="M34 0c52 34 71 83 63 130C51 108 18 73 0 36V0z"/><path d="M148 0c40 25 58 66 59 107-43-12-72-45-84-107z"/><path d="M0 124c54-7 98 6 132 34C90 181 40 177 0 158z"/></g>
+  <g fill="none" stroke="#aec0a5" stroke-width="2" opacity=".7"><path d="M0 8q100 10 205 12M14 0q59 51 83 130M130 0q46 49 77 107M0 140q65 2 132 18"/></g>
+  <circle cx="1127" cy="728" r="61" fill="#e1dfd2" opacity=".65"/><circle cx="1127" cy="728" r="43" fill="#b2bba9" opacity=".45"/>
+</svg>
